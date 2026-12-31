@@ -164,14 +164,14 @@ def check_collisions():
 
 def check_food_collision():
     """Check for collision with food."""
-    global score, delay
+    global score, high_score, delay
     if snake.head.distance(food.food) < FOOD_SIZE:
         food.relocate()
         snake.grow()
         score += 10
         if score > high_score:
             high_score = score
-        delay -= 0.001
+        delay = max(0.01, delay - 0.001)
         update_score_display()
 
 
@@ -196,7 +196,7 @@ def set_difficulty(difficulty):
 
 def game_loop():
     """Main game loop."""
-    global game_over, delay
+    global game_over, score, delay
     if game_over:
         pen.clear()
         pen.write("Game Over!", align="center", font=("Courier", 36, "bold"))
@@ -206,6 +206,7 @@ def game_loop():
         score = 0
         delay = current_delay
         update_score_display()
+        screen.ontimer(game_loop, int(delay * 1000))
         return
 
     if not paused:
